@@ -14,7 +14,8 @@
 API при старте загружает model.pkl из общего тома model_artifacts, подключённого в режиме чтения  
 
 Когда в логе API появится `Application startup complete`, можно отправлять запрос  
-```curl -X POST 'http://127.0.0.1:8000/predict' \
+```
+curl -X POST 'http://127.0.0.1:8000/predict' \
   -H 'Content-Type: application/json' \
   --data-raw '{
     "accommodates": 2,
