@@ -13,5 +13,17 @@ services:
     volumes:
       - model_artifacts:/artifacts
 
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - model_artifacts:/artifacts:ro
+    depends_on:
+      train:
+        condition: service_completed_successfully
+
 volumes:
   model_artifacts:
