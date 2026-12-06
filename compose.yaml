@@ -1,0 +1,29 @@
+services:
+  train:
+    build: .
+    environment:
+      - AWS_ACCESS_KEY_ID
+      - AWS_SECRET_ACCESS_KEY
+      - AWS_SESSION_TOKEN
+      - AWS_DEFAULT_REGION
+      - AWS_EC2_METADATA_DISABLED=true
+      - S3_BUCKET
+      - S3_KEY
+      - S3_ENDPOINT_URL
+    volumes:
+      - model_artifacts:/artifacts
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - model_artifacts:/artifacts:ro
+    depends_on:
+      train:
+        condition: service_completed_successfully
+
+volumes:
+  model_artifacts:

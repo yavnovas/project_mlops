@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!Dockerfile.api
+!requirements-model.txt
+!requirements-api.txt
+!requirements-train.txt
+!app.py
+!train.py
