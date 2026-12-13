@@ -50,4 +50,14 @@ python -m pytest
 ```
 
 # 3 - CI: GitHub Actions
-Согласно заданию, workflow `Tests` запускает pytest при push и pull_request: он использует Ubuntu, Python 3.14 и зависимости из requirements-test.txt.
+Согласно заданию, workflow Tests запускает pytest при push и pull_request: он использует Ubuntu, Python 3.14 и зависимости из requirements-test.txt.
+
+# 4 - Streamlit
+Дашборд показывает число объектов, среднее, медиану, распределение по общим интервалам и перцентили.  
+Из корня проекта выполниить:
+```
+python -m pip install -r requirements-streamlit.txt
+python -m streamlit run streamlit_app.py
+```
+
+Необходимо загрузить один CSV для анализа или два для сравнения, пока файлы не загружены, дашборд показывает заранее подготовленные CSV (базовую и новую выборки)
