@@ -49,4 +49,5 @@ python -m pip install --no-cache-dir -r requirements-test.txt
 python -m pytest
 ```
 
-
+# 3 - CI: GitHub Actions
+Согласно заданию, workflow `Tests` запускает pytest при push и pull_request: он использует Ubuntu, Python 3.14 и зависимости из requirements-test.txt.
