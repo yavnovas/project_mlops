@@ -39,3 +39,14 @@ curl -X POST 'http://127.0.0.1:8000/predict' \
 # 1 - MLflow
 В ноутбуке 03_mlflow.ipynb сравниваются две конфигурации случайного леса на одной тестовой выборке. Для каждой конфигурации MLflow сохраняет параметры, MAE, RMSE и обученный pipeline в model.pkl  
 База SQLite и модели хранятся локально в artifacts/mlflow/
+
+# 2 - Тестирование
+Тесты проверяют чтение CSV через подмену S3, подготовку данных, предобработку и прогнозы pipeline, сохранение модели и POST /predict через FastAPI.
+
+Из корня проекта выполнить:  
+```
+python -m pip install --no-cache-dir -r requirements-test.txt
+python -m pytest
+```
+
+
