@@ -7,7 +7,7 @@ import streamlit as st
 
 PRICE = "price_gbp"
 ACTUAL = "actual_price_gbp"
-EXAMPLES = Path(__file__).with_name("examples") / "streamlit"
+EXAMPLES = Path(__file__).with_name("examples")
 
 
 def positive_prices(values):
